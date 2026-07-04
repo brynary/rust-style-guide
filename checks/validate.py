@@ -4,7 +4,7 @@
 Checks:
 - local Markdown links resolve within the packaged skill files
 - guidelines.md lists every guideline page
-- root routers list every workflow page
+- the SKILL.md router lists every workflow page
 - guideline and workflow pages contain required sections
 - Rust code fences are closed and non-empty
 """
@@ -31,8 +31,7 @@ WORKFLOW_SECTIONS = (
 )
 
 ROUTER_SECTIONS = {
-    "SKILL.md": ("## First Steps",),
-    "root.md": ("## Supporting Files", "## Routing Examples", "## Core Behavior"),
+    "SKILL.md": ("## Supporting Files", "## Routing Examples", "## Core Behavior"),
 }
 
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
@@ -68,7 +67,6 @@ def validate(root):
 def packaged_markdown_files(root):
     files = [
         root / "SKILL.md",
-        root / "root.md",
         root / "guidelines.md",
     ]
     files.extend(sorted((root / "guidelines").glob("*.md")))
@@ -159,15 +157,12 @@ def validate_guidelines(root, result):
 
 def validate_workflows(root, result):
     workflow_files = sorted((root / "workflows").glob("*.md"))
-    root_text = read(root / "root.md") if (root / "root.md").exists() else ""
     skill_text = read(root / "SKILL.md") if (root / "SKILL.md").exists() else ""
 
     for path in workflow_files:
         rel = relative(root, path)
         text = read(path)
         validate_required_sections(root, path, text, WORKFLOW_SECTIONS, result)
-        if f"]({rel})" not in root_text:
-            result.errors.append(f"root.md does not link {rel}")
         if f"]({rel})" not in skill_text:
             result.errors.append(f"SKILL.md does not link {rel}")
 

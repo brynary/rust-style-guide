@@ -2,12 +2,11 @@
 
 This repository contains a Rust style guide that can be packaged as a skill for AI coding agents. The goal is to give agents concrete, opinionated defaults for writing idiomatic Rust in the project owner's preferred style.
 
-The current packaged skill shape is `SKILL.md`, `root.md`, `agents/openai.yaml`, focused policy pages under `guidelines/`, and procedure pages under `workflows/`. Planning files remain in the repo as source material, but ordinary skill use should load only the router and relevant guidelines or workflows.
+The current packaged skill shape is `SKILL.md`, `agents/openai.yaml`, focused policy pages under `guidelines/`, and procedure pages under `workflows/`. Planning files remain in the repo as source material, but ordinary skill use should load only the router and relevant guidelines or workflows.
 
 ## Start Here
 
-- [SKILL.md](SKILL.md): root skill router for progressive disclosure.
-- [root.md](root.md): human-readable router for guidelines and workflows.
+- [SKILL.md](SKILL.md): skill entrypoint and root router for progressive disclosure.
 - [agents/openai.yaml](agents/openai.yaml): UI metadata for the packaged skill.
 - [guidelines.md](guidelines.md): guideline index for the packaged skill.
 - [guidelines/](guidelines): focused Rust style policy pages.
@@ -59,7 +58,6 @@ GitHub Pages deployment is handled by [.github/workflows/deploy.yml](.github/wor
 The skill uses progressive disclosure:
 
 - `SKILL.md` stays small and routes tasks to relevant guidelines and workflows.
-- `root.md` describes the guideline/workflow routing model.
 - `agents/openai.yaml` provides user-facing skill metadata.
 - `guidelines.md` indexes the available guideline pages.
 - Focused policy pages live under `guidelines/`.

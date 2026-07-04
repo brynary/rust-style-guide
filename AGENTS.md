@@ -12,8 +12,7 @@ Keep the work simple, explicit, and useful for agents. Do not turn the guide int
 - [DECISIONS.md](DECISIONS.md): unresolved style decisions and suggested defaults.
 - [DRAFTING.md](DRAFTING.md): drafting order, scope rules, and page-writing guidance.
 - [TEMPLATE.md](TEMPLATE.md): required guideline page format.
-- [SKILL.md](SKILL.md): Codex-required skill entrypoint.
-- [root.md](root.md): root router for the packaged skill.
+- [SKILL.md](SKILL.md): skill entrypoint and root router.
 - [guidelines.md](guidelines.md): guideline index for progressive disclosure.
 - [guidelines/](guidelines): focused Rust style policy pages.
 - [workflows/](workflows): procedural workflows for larger tasks.
@@ -26,8 +25,8 @@ Keep the work simple, explicit, and useful for agents. Do not turn the guide int
 - Follow [DRAFTING.md](DRAFTING.md) for drafting order and scope.
 - Keep guideline pages short, concrete, and mechanical enough for an agent to follow.
 - Put unresolved choices in `Decision Points` instead of hiding them in prose.
-- Keep [SKILL.md](SKILL.md) and [root.md](root.md) small. Put detailed policy in `guidelines/` and procedures in `workflows/`.
-- Link guideline and workflow files directly from [root.md](root.md), [guidelines.md](guidelines.md), or [SKILL.md](SKILL.md); avoid deep reference chains.
+- Keep [SKILL.md](SKILL.md) small. Put detailed policy in `guidelines/` and procedures in `workflows/`.
+- Link guideline and workflow files directly from [SKILL.md](SKILL.md) or [guidelines.md](guidelines.md); avoid deep reference chains.
 - Do not edit files in [.ai/research/](.ai/research) unless explicitly asked.
 
 ## Style Guide Bias

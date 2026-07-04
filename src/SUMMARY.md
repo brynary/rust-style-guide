@@ -4,7 +4,7 @@
 
 # Skill
 
-- [Skill Router](root.md)
+- [Skill Router](SKILL.md)
 - [Guidelines Index](guidelines.md)
 
 # Foundations

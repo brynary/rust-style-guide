@@ -76,16 +76,6 @@ name: example
 
 # Skill
 
-## First Steps
-
-1. Load [root.md](root.md).
-2. For workflow tasks, load [workflow](workflows/workflow.md).
-"""
-
-
-ROOT_DOC = """
-# Root
-
 ## Supporting Files
 
 - [guidelines.md](guidelines.md)
@@ -111,7 +101,6 @@ class ValidateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             write(root / "SKILL.md", SKILL)
-            write(root / "root.md", ROOT_DOC)
             write(root / "guidelines.md", "[Topic](guidelines/topic.md)")
             write(root / "guidelines" / "topic.md", GUIDELINE)
             write(root / "workflows" / "workflow.md", WORKFLOW)
@@ -126,7 +115,6 @@ class ValidateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             write(root / "SKILL.md", "[Missing](guidelines/missing.md)")
-            write(root / "root.md", "")
             write(root / "guidelines.md", "")
             write(root / "guidelines" / "topic.md", GUIDELINE)
             write(root / "workflows" / "workflow.md", WORKFLOW)
@@ -135,7 +123,7 @@ class ValidateTests(unittest.TestCase):
 
         self.assertTrue(any("broken link" in error for error in result.errors))
         self.assertTrue(any("guidelines.md does not list guidelines/topic.md" in error for error in result.errors))
-        self.assertTrue(any("root.md does not link workflows/workflow.md" in error for error in result.errors))
+        self.assertTrue(any("SKILL.md does not link workflows/workflow.md" in error for error in result.errors))
 
     def test_rust_blocks_are_extracted_and_empty_blocks_fail(self):
         validate = load_validate()
@@ -143,7 +131,6 @@ class ValidateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             write(root / "SKILL.md", SKILL)
-            write(root / "root.md", ROOT_DOC)
             write(root / "guidelines.md", "[Topic](guidelines/topic.md)")
             write(root / "guidelines" / "topic.md", GUIDELINE.replace("fn main() {}", ""))
             write(root / "workflows" / "workflow.md", WORKFLOW)
