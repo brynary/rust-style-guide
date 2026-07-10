@@ -4,7 +4,7 @@ Use this workflow when creating or configuring a new Rust crate, workspace, CLI,
 
 ## Guideline Routing
 
-Always load [guidelines.md](../guidelines.md) and the pages for [house style](../guidelines/house-style-and-rust-philosophy.md), [code classification](../guidelines/library-vs-application-conventions.md), [edition and MSRV](../guidelines/rust-edition-and-msrv.md), [rustfmt](../guidelines/rustfmt-and-formatting.md), [lints](../guidelines/rustc-and-clippy-lints.md), [Cargo](../guidelines/cargo-workspaces-features-and-dependencies.md), [testing](../guidelines/testing-and-doctests.md), [CI tooling](../guidelines/property-tests-snapshots-benchmarks-and-ci.md), and [unsafe policy](../guidelines/unsafe-code-and-macros.md).
+Always load the pages for [house style](../guidelines/house-style-and-rust-philosophy.md), [code classification](../guidelines/library-vs-application-conventions.md), [edition and MSRV](../guidelines/rust-edition-and-msrv.md), [rustfmt](../guidelines/rustfmt-and-formatting.md), [lints](../guidelines/rustc-and-clippy-lints.md), [Cargo](../guidelines/cargo-workspaces-features-and-dependencies.md), [testing](../guidelines/testing-and-doctests.md), [CI tooling](../guidelines/property-tests-snapshots-benchmarks-and-ci.md), and [unsafe policy](../guidelines/unsafe-code-and-macros.md).
 
 Load async, logging, public API, and error pages only when those surfaces apply.
 

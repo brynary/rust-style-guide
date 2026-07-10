@@ -1,8 +1,6 @@
 # Guidelines
 
-Load this file for Rust style policy, then load only the guideline pages needed for the task.
-
-Guideline pages are policy. Do not load every guideline page by default.
+Load only the pages whose descriptions match the task. Conditional pages also require a matching `Activation` section.
 
 ## Foundations
 
@@ -65,14 +63,3 @@ Guideline pages are policy. Do not load every guideline page by default.
 - [Testing and doctests](guidelines/testing-and-doctests.md) - load when writing unit tests, integration tests, doctests, fixtures, or test helpers.
 - [Property tests, snapshots, benchmarks, and CI](guidelines/property-tests-snapshots-benchmarks-and-ci.md) - load when configuring test commands, snapshots, property tests, benchmarks, or CI gates.
 - [Unsafe code and macros](guidelines/unsafe-code-and-macros.md) - load when touching `unsafe`, FFI, raw pointers, `macro_rules!`, proc macros, or generated APIs.
-
-## Routing Notes
-
-- For new Rust project setup, load [workflows/new-rust-project.md](workflows/new-rust-project.md) before individual setup guidelines.
-- For reusable library release verification, load [workflows/reusable-library-release.md](workflows/reusable-library-release.md) before individual release guidelines.
-- For performance investigation, load [workflows/performance-investigation.md](workflows/performance-investigation.md) before individual performance-related guidelines.
-- For code review or refactor work, load [workflows/code-review-refactor.md](workflows/code-review-refactor.md) before individual review guidelines.
-- For public API work, always include public API evolution.
-- For async service work, include logging and observability.
-- For error-handling work, distinguish library errors from application errors before choosing crates.
-- For advanced topics like typestate, unsafe, macros, or specialized collections, load the page only when the task directly needs it.

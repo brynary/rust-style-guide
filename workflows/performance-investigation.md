@@ -4,7 +4,7 @@ Use this workflow when investigating slow Rust code, performance regressions, ex
 
 ## Guideline Routing
 
-Load [guidelines.md](../guidelines.md) and [benchmark/CI policy](../guidelines/property-tests-snapshots-benchmarks-and-ci.md). Load [collections](../guidelines/collections-and-data-structures.md), [ownership](../guidelines/ownership-borrowing-and-clone-policy.md), [concurrency](../guidelines/concurrency-primitives.md), [blocking-work](../guidelines/cancellation-shutdown-and-blocking-work.md), or [observability](../guidelines/logging-and-observability.md) only when evidence points to that surface.
+Always load [benchmark/CI policy](../guidelines/property-tests-snapshots-benchmarks-and-ci.md). Load [collections](../guidelines/collections-and-data-structures.md), [ownership](../guidelines/ownership-borrowing-and-clone-policy.md), [concurrency](../guidelines/concurrency-primitives.md), [blocking work](../guidelines/cancellation-shutdown-and-blocking-work.md), or [observability](../guidelines/logging-and-observability.md) only when evidence points to that surface.
 
 Load async, Cargo, or public API pages when the proposed optimization changes those contracts.
 

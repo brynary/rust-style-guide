@@ -4,7 +4,7 @@ Use this workflow before releasing or handing off a reusable library crate, espe
 
 ## Guideline Routing
 
-Always load [guidelines.md](../guidelines.md) and the pages for [classification](../guidelines/library-vs-application-conventions.md), [edition and MSRV](../guidelines/rust-edition-and-msrv.md), [Cargo](../guidelines/cargo-workspaces-features-and-dependencies.md), [lints](../guidelines/rustc-and-clippy-lints.md), [testing](../guidelines/testing-and-doctests.md), [CI tooling](../guidelines/property-tests-snapshots-benchmarks-and-ci.md), and [public API evolution](../guidelines/public-api-evolution.md).
+Always load the pages for [classification](../guidelines/library-vs-application-conventions.md), [edition and MSRV](../guidelines/rust-edition-and-msrv.md), [Cargo](../guidelines/cargo-workspaces-features-and-dependencies.md), [lints](../guidelines/rustc-and-clippy-lints.md), [testing](../guidelines/testing-and-doctests.md), [CI tooling](../guidelines/property-tests-snapshots-benchmarks-and-ci.md), and [public API evolution](../guidelines/public-api-evolution.md).
 
 Load error, documentation, unsafe, async, or observability pages only when those surfaces are part of the library API.
 

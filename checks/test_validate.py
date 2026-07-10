@@ -57,7 +57,7 @@ WORKFLOW = """
 
 ## Guideline Routing
 
-Load [guidelines.md](../guidelines.md).
+Load [topic](../guidelines/topic.md).
 
 ## Workflow
 
@@ -76,12 +76,7 @@ name: example
 
 # Skill
 
-## Supporting Files
-
-- [guidelines.md](guidelines.md)
-- [workflow](workflows/workflow.md)
-
-## Routing Examples
+## Routing
 
 | Task | Load |
 | --- | --- |
@@ -140,6 +135,20 @@ class ValidateTests(unittest.TestCase):
         self.assertEqual(1, result.rust_block_count)
         self.assertTrue(any("empty rust block" in error for error in result.errors))
 
+    def test_conditional_page_requires_activation(self):
+        validate = load_validate()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            write(root / "SKILL.md", SKILL)
+            write(root / "guidelines.md", "[Unsafe](guidelines/unsafe-code-and-macros.md)")
+            write(root / "guidelines" / "unsafe-code-and-macros.md", GUIDELINE)
+            write(root / "workflows" / "workflow.md", WORKFLOW)
+
+            result = validate.validate(root)
+
+        self.assertTrue(any("missing ## Activation" in error for error in result.errors))
+
     def test_rejects_old_workflow_routing_heading(self):
         validate = load_validate()
 
@@ -156,6 +165,32 @@ class ValidateTests(unittest.TestCase):
             result = validate.validate(root)
 
         self.assertTrue(any("missing ## Guideline Routing" in error for error in result.errors))
+
+    def test_rejects_duplicate_routing_and_workflows_in_index(self):
+        validate = load_validate()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            write(
+                root / "SKILL.md",
+                SKILL.replace(
+                    "| Workflow | [Workflow](workflows/workflow.md) |",
+                    "| Workflow | [Workflow](workflows/workflow.md), [again](workflows/workflow.md) |",
+                ),
+            )
+            write(
+                root / "guidelines.md",
+                "[Topic](guidelines/topic.md)\n[Again](guidelines/topic.md)\n"
+                "[Workflow](workflows/workflow.md)",
+            )
+            write(root / "guidelines" / "topic.md", GUIDELINE)
+            write(root / "workflows" / "workflow.md", WORKFLOW)
+
+            result = validate.validate(root)
+
+        self.assertTrue(any("guidelines.md lists guidelines/topic.md more than once" in error for error in result.errors))
+        self.assertTrue(any("guidelines.md must not link workflow" in error for error in result.errors))
+        self.assertTrue(any("SKILL.md links workflows/workflow.md more than once" in error for error in result.errors))
 
     def test_rejects_oversized_guideline_but_allows_long_workflow(self):
         validate = load_validate()

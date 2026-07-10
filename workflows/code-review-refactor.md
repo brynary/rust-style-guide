@@ -4,7 +4,7 @@ Use this workflow when reviewing, refactoring, or changing existing Rust code in
 
 ## Guideline Routing
 
-Always load [guidelines.md](../guidelines.md), [classification](../guidelines/library-vs-application-conventions.md), [public API evolution](../guidelines/public-api-evolution.md), [lints](../guidelines/rustc-and-clippy-lints.md), and [CI/testing](../guidelines/property-tests-snapshots-benchmarks-and-ci.md).
+Always load [classification](../guidelines/library-vs-application-conventions.md), [public API evolution](../guidelines/public-api-evolution.md), [lints](../guidelines/rustc-and-clippy-lints.md), and [CI/testing](../guidelines/property-tests-snapshots-benchmarks-and-ci.md).
 
 Load panic, error, ownership, concurrency, observability, unsafe, newtype, trait, async, validation, collection, or documentation pages only when the changed surface needs them.
 

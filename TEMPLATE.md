@@ -1,6 +1,6 @@
 # Guideline Page Template
 
-Guideline pages must stay at or below 100 lines and use this structure:
+Every guideline page needs a direct `Rule` and must stay at or below 100 lines. Add other sections only when they contribute new information.
 
 ```markdown
 # Guideline Name
@@ -8,28 +8,16 @@ Guideline pages must stay at or below 100 lines and use this structure:
 ## Rule
 
 One sentence the agent can follow by default.
-
-## Why
-
-One short practical paragraph.
-
-## Do
-
-- Four to eight preferred patterns or conventions.
-
-## Avoid
-
-- Four to eight common mistakes not already stated in `Do`.
-
-## Example
-
-One focused example, normally no more than 40 lines.
-
-## Exceptions
-
-- Narrow cases where the default may be broken.
 ```
 
-Optional sections are `Activation`, `Library vs Application`, `Async Notes`, `Public API Notes`, `Safety Notes`, and `Decision Points`.
+Optional sections, in this order when present:
 
-Use `Activation` for conditional or advanced pages. Sibling rules belong in one-line links to their owner pages, not repeated prose or examples.
+- `Activation`: required for conditional pages; state when to load and skip the page.
+- `Why`: one short practical rationale.
+- `Do`: mechanical implications not already stated by the rule.
+- `Avoid`: likely mistakes that are not merely the inverse of `Do`.
+- `Example`: the smallest example that clarifies code shape.
+- `Exceptions`: genuine cases where the rule changes.
+- `Decision Points`: unresolved policy that must be settled in [DECISIONS.md](DECISIONS.md).
+
+Do not add a section that repeats another section. Every example follows the rest of the guide, not only its owning page.
