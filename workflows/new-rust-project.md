@@ -2,21 +2,11 @@
 
 Use this workflow when creating or configuring a new Rust crate, workspace, CLI, library, service, or application.
 
-## Required Guidelines
+## Guideline Routing
 
-Load [guidelines.md](../guidelines.md), then load these guideline pages as needed:
+Always load the pages for [house style](../guidelines/house-style-and-rust-philosophy.md), [code classification](../guidelines/library-vs-application-conventions.md), [edition and MSRV](../guidelines/rust-edition-and-msrv.md), [rustfmt](../guidelines/rustfmt-and-formatting.md), [lints](../guidelines/rustc-and-clippy-lints.md), [Cargo](../guidelines/cargo-workspaces-features-and-dependencies.md), [testing](../guidelines/testing-and-doctests.md), [CI tooling](../guidelines/property-tests-snapshots-benchmarks-and-ci.md), and [unsafe policy](../guidelines/unsafe-code-and-macros.md).
 
-- [House style and Rust philosophy](../guidelines/house-style-and-rust-philosophy.md)
-- [Library vs application conventions](../guidelines/library-vs-application-conventions.md)
-- [Rust edition and MSRV](../guidelines/rust-edition-and-msrv.md)
-- [rustfmt and formatting](../guidelines/rustfmt-and-formatting.md)
-- [rustc and Clippy lints](../guidelines/rustc-and-clippy-lints.md)
-- [Cargo, workspaces, features, and dependencies](../guidelines/cargo-workspaces-features-and-dependencies.md)
-- [Testing and doctests](../guidelines/testing-and-doctests.md)
-- [Property tests, snapshots, benchmarks, and CI](../guidelines/property-tests-snapshots-benchmarks-and-ci.md)
-- [Unsafe code and macros](../guidelines/unsafe-code-and-macros.md)
-
-Load the async guideline when the project is async. Load logging, public API, and error guidelines when those surfaces apply.
+Load async, logging, public API, and error pages only when those surfaces apply.
 
 ## Workflow
 
@@ -26,15 +16,15 @@ Load the async guideline when the project is async. Load logging, public API, an
 4. Set Rust 2024 and `rust-version = "1.85"` unless the project already has different constraints.
 5. Add pinned rustfmt configuration and use `nightly-2026-04-14` for formatting.
 6. Add curated workspace lints and tailor project-specific `clippy.toml` guardrails before copying async/blocking disallow rules.
-7. Audit every Rust source file under `src/`, including nested modules: classify it as trivial or nontrivial, and add bottom-of-file `#[cfg(test)] mod tests` for each nontrivial file's focused behavior and private helpers. Record a specific exception when a nontrivial file does not get module-local tests.
+7. Place tests according to behavior and risk: focused unit tests near local logic and integration tests around public workflows.
 8. Use `cargo nextest run --workspace --all-targets --all-features` as the normal workspace test runner.
-9. Skip doctests by default; run `cargo test --doc --workspace --all-features` only when the project explicitly opts into maintaining rustdoc examples.
-10. Add dependencies only when they remove real complexity or provide mature domain behavior.
+9. Skip doctests unless the project explicitly opts into maintaining rustdoc examples.
+10. Add dependencies only for an identified need.
 11. Verify the project with the configured commands before handing it off.
 
 ## Cargo Baseline
 
-Use a workspace shape when the project is likely to grow beyond one crate:
+Use a workspace when multiple crates share package, lint, dependency, or profile policy:
 
 ```toml
 [workspace]
@@ -42,14 +32,9 @@ members = ["crates/*"]
 resolver = "3"
 
 [workspace.package]
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-
-[workspace.dependencies]
-anyhow = "1"
-serde = { version = "1", features = ["derive"] }
-thiserror = "2"
-tracing = "0.1"
 
 [workspace.lints.rust]
 unsafe_code = "deny"
@@ -93,6 +78,7 @@ Workspace lint inheritance is opt-in per member crate: every member crate must s
 ```toml
 [package]
 name = "example-crate"
+version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 
@@ -186,4 +172,4 @@ cargo test --doc --workspace --all-features
 - Do not copy Tokio-specific Clippy guardrails into sync projects.
 - Do not create broad preludes, public facades, or feature flags before the project needs them.
 - Do not lower `unsafe_code = "deny"` unless the new crate's purpose requires unsafe code.
-- Do not let integration tests under `tests/` silently replace module-local tests for nontrivial source files.
+- Do not impose test placement quotas by source file; test behavior at the level where it is observable.

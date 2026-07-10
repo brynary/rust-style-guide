@@ -2,19 +2,11 @@
 
 Use this workflow before releasing or handing off a reusable library crate, especially when it has optional features, public APIs, or an explicit MSRV.
 
-## Required Guidelines
+## Guideline Routing
 
-Load [guidelines.md](../guidelines.md), then load these guideline pages as needed:
+Always load the pages for [classification](../guidelines/library-vs-application-conventions.md), [edition and MSRV](../guidelines/rust-edition-and-msrv.md), [Cargo](../guidelines/cargo-workspaces-features-and-dependencies.md), [lints](../guidelines/rustc-and-clippy-lints.md), [testing](../guidelines/testing-and-doctests.md), [CI tooling](../guidelines/property-tests-snapshots-benchmarks-and-ci.md), and [public API evolution](../guidelines/public-api-evolution.md).
 
-- [Library vs application conventions](../guidelines/library-vs-application-conventions.md)
-- [Rust edition and MSRV](../guidelines/rust-edition-and-msrv.md)
-- [Cargo, workspaces, features, and dependencies](../guidelines/cargo-workspaces-features-and-dependencies.md)
-- [rustc and Clippy lints](../guidelines/rustc-and-clippy-lints.md)
-- [Testing and doctests](../guidelines/testing-and-doctests.md)
-- [Property tests, snapshots, benchmarks, and CI](../guidelines/property-tests-snapshots-benchmarks-and-ci.md)
-- [Public API evolution](../guidelines/public-api-evolution.md)
-
-Also load error, documentation, unsafe, async, or observability guidelines when those surfaces are part of the library API.
+Load error, documentation, unsafe, async, or observability pages only when those surfaces are part of the library API.
 
 ## Workflow
 
@@ -29,19 +21,16 @@ Also load error, documentation, unsafe, async, or observability guidelines when 
 
 ## Default Verification
 
-Use these commands before releasing a reusable library:
+Use `--workspace` for every library crate or `-p crate-name` for one crate in a mixed workspace. Replace the illustrative `+1.85.0` with the declared `rust-version`.
 
-Use `--workspace` when verifying every library crate in the workspace. When releasing one crate from a mixed workspace, replace `--workspace` with `-p crate-name`.
-
-Run the MSRV check with the crate's declared `rust-version` from step 1; `+1.85.0` below is illustrative, so a crate that declares `rust-version = "1.78"` is verified with `cargo +1.78.0 check`.
-
-```sh
-cargo +nightly-2026-04-14 fmt --check --all
-cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
-cargo nextest run --workspace --all-targets --all-features
-cargo +1.85.0 check --workspace --all-targets --all-features
-cargo check --workspace --all-targets --no-default-features
-```
+| Purpose | Command |
+| --- | --- |
+| Formatting | `cargo +nightly-2026-04-14 fmt --check --all` |
+| Lints | `cargo clippy --locked --workspace --all-targets --all-features -- -D warnings` |
+| Tests | `cargo nextest run --workspace --all-targets --all-features` |
+| Declared MSRV | `cargo +1.85.0 check --workspace --all-targets --all-features` |
+| Default features | `cargo check --workspace --all-targets` |
+| Minimal features | `cargo check --workspace --all-targets --no-default-features` |
 
 If the project intentionally maintains doctests, add:
 
@@ -51,9 +40,7 @@ cargo test --doc --workspace --all-features
 
 ## Feature Matrix
 
-Use `--all-features` by default. Replace it with an explicit matrix only when a crate intentionally has incompatible feature sets.
-
-For an explicit matrix, verify each supported combination that users can depend on:
+Use `--all-features` by default. For intentionally incompatible features, replace it with a documented matrix of supported combinations:
 
 ```sh
 cargo check --workspace --all-targets --no-default-features
@@ -62,7 +49,7 @@ cargo check --workspace --all-targets --features tokio
 cargo check --workspace --all-targets --features "serde tokio"
 ```
 
-Keep the matrix small and documented. If the matrix grows large, reconsider whether the features are too granular or too tightly coupled.
+Keep the matrix small; reconsider features that produce a large combination surface.
 
 ## Dependency Checks
 
@@ -86,16 +73,6 @@ cargo publish --dry-run
 ```
 
 Install the checker once with `cargo install cargo-semver-checks --locked`. Use `cargo package` instead of the dry-run publish when the crate is not published to a registry. Treat any semver-major finding as either a bug to fix or an intentional break to record in step 8.
-
-## Out-of-Box Build
-
-Reusable libraries should build with the default feature set without hidden setup:
-
-```sh
-cargo check --workspace --all-targets
-```
-
-For crates with minimal default features, also verify the no-default-features build. Do not require users to enable unrelated integrations to compile the core crate.
 
 ## Avoid
 

@@ -2,108 +2,53 @@
 
 ## Rule
 
-Use balanced behavior-focused testing: put unit tests near focused logic, integration tests around public behavior and workflows, and skip doctests by default.
+Test behavior at the level where it is observable and risky: focused unit tests for local logic, integration tests for public workflows, and doctests only by explicit opt-in.
 
 ## Why
 
-Unit tests give fast feedback around dense logic and invariants. Integration tests protect the behavior callers actually depend on. Doctests add maintenance cost and should not become default coverage just because a public item has documentation.
+Test placement should protect behavior without creating file quotas or coupling coverage to implementation structure.
 
 ## Do
 
-- Test behavior, invariants, and observable state changes instead of private implementation steps.
-- For each nontrivial source file, default to a bottom-of-file `#[cfg(test)] mod tests` covering that file's behavior and private helpers. Integration tests complement these module tests; they do not replace them.
-- Put unit tests in the same module or a nearby test module when they exercise focused domain logic, parsing, validation, or small transformations.
-- Put integration tests under `tests/` when they exercise public APIs, CLI behavior, cross-crate behavior, I/O boundaries, or multi-step workflows.
-- Use module-private tests when they make hard-to-reach invariants clear; prefer public behavior when practical.
-- Name tests as behavior descriptions, such as `rejects_zero_limit` or `loads_profile_from_env_override`.
-- Use fallible tests returning `Result<(), Error>` when setup or assertions naturally use `?`.
-- Keep setup helpers small, explicit, and named after domain concepts.
-- Prefer real values and temp files or directories where practical; use fakes or mocks only at external, slow, or nondeterministic boundaries.
-- For reusable libraries, expose narrow seams for file, network, time, randomness, subprocess, or OS behavior when edge cases must be tested.
-- Put regression tests at the level where the bug was observable.
-- Keep assertions specific about behavior, errors, and state changes.
+- Test invariants, outputs, errors, and observable state changes.
+- Put focused logic, parsers, validation, and transformations in nearby unit tests.
+- Put public APIs, CLI behavior, I/O boundaries, and workflows in integration tests.
+- Choose placement from behavior and risk, not source-file count.
+- Name tests as behaviors such as `rejects_zero_limit`.
+- Return `Result` from tests when setup naturally uses `?`.
+- Keep fixtures and helpers small and domain-named.
+- Use real values and temporary resources where practical; fake only slow, external, or nondeterministic boundaries.
+- Put regression tests where the bug was observable.
 
 ## Avoid
 
-- Do not add doctests by default.
-- Do not use rustdoc examples as a substitute for normal tests.
-- Do not test every private helper through brittle implementation details.
-- Do not write tests that only mirror the implementation.
-- Do not use bare `unwrap` in tests when `?` or `expect` would make failures clearer.
-- Do not add sleeps or timing-dependent tests; use controlled clocks, explicit events, or boundary timeouts.
-- Do not assert only that code "does not panic" when behavior can be checked.
-- Do not introduce broad test-only public APIs.
-- Do not make helpers `pub` only so integration tests can reach them; use module-local tests or expose a real domain API.
-- Do not hide test-only controls in normal library APIs; gate them behind `cfg(test)` or a deliberate `test-util` feature.
-- Do not skip meaningful integration coverage just because unit tests pass.
+- Do not require a test module in every nontrivial source file.
+- Do not mirror private implementation steps or every helper.
+- Do not use rustdoc examples as default coverage.
+- Do not add sleeps or timing dependence.
+- Do not make helpers public solely for integration tests.
+- Do not add broad test-only controls to production APIs.
+- Do not settle for "does not panic" when behavior can be asserted.
 
 ## Example
 
-Keep unit tests close to focused logic:
-
 ```rust
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub struct Limit(u32);
-
-impl Limit {
-    pub fn get(self) -> u32 {
-        self.0
-    }
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum LimitError {
-    Invalid,
-    Zero,
-}
-
-pub fn parse_limit(value: &str) -> Result<Limit, LimitError> {
-    let value = value.parse().map_err(|_| LimitError::Invalid)?;
-
-    if value == 0 {
-        return Err(LimitError::Zero);
-    }
-
-    Ok(Limit(value))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn rejects_zero_limit() {
-        let error = parse_limit("0").expect_err("zero limit should be rejected");
+        let error = parse_limit("0").expect_err("zero should be rejected");
         assert_eq!(error, LimitError::Zero);
     }
-
-    #[test]
-    fn parses_positive_limit() -> Result<(), LimitError> {
-        let limit = parse_limit("25")?;
-        assert_eq!(limit.get(), 25);
-        Ok(())
-    }
 }
 ```
 
-Use integration tests for public workflows:
-
-```rust
-#[test]
-fn creates_user_workflow() -> anyhow::Result<()> {
-    let app = TestApp::start()?;
-
-    let response = app.create_user("ada@example.com")?;
-
-    assert_eq!(response.status(), 201);
-    assert!(app.user_exists("ada@example.com")?);
-    Ok(())
-}
-```
+An end-to-end create-user workflow belongs under `tests/` because callers observe it through the public application surface.
 
 ## Exceptions
 
-- Add doctests only when a project explicitly opts into maintaining public rustdoc examples.
-- Use `no_run` or `ignore` for rustdoc examples only when the documentation page's rules apply.
-- Use module-private tests for parsers, validators, state machines, or algorithmic code with dense edge cases.
-- Use `#[cfg(test)]` helpers when they keep production APIs clean and do not hide the behavior under test.
+- Add doctests only when the project opts into maintaining public examples.
+- Use module-private tests for dense parser, validator, state-machine, or algorithm edge cases.
+- Gate deliberate reusable test support behind a `test-util` feature.

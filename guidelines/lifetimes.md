@@ -2,56 +2,35 @@
 
 ## Rule
 
-Prefer lifetime elision, and reserve explicit lifetimes for APIs where borrowing is the point: views, parsers, iterators, and zero-copy abstractions.
+Prefer lifetime elision and owned results; use explicit lifetimes when borrowing is the purpose of a view, parser, iterator, or zero-copy abstraction.
 
 ## Why
 
-Explicit lifetimes are valuable for borrowed views into another value, but they add coupling that agents often spread too far through signatures and structs. Most APIs are easier to call and refactor when they own returned data; the borrow/own/clone defaults live on [ownership, borrowing, and clone policy](ownership-borrowing-and-clone-policy.md).
+Explicit lifetimes are useful for real borrowed views but add coupling when introduced only to avoid small clones or allocations.
 
 ## Do
 
-- Rely on lifetime elision for ordinary `&self`, `&str`, `&[T]`, and `&Path` APIs.
-- Use lifetime-bearing structs only for real borrowed views into another value.
-- Name lifetimes when an output borrow must clearly be tied to a particular input borrow.
-- Use `'_` when the lifetime exists but does not need a name in the local API.
-- Use iterator lifetimes such as `impl Iterator<Item = &str> + '_` when returning borrowed iteration is the natural API.
-- Keep lifetime parameters local; do not push them through unrelated types.
+- Rely on elision for ordinary borrowed inputs and accessors.
+- Use lifetime-bearing structs for genuine views into another value.
+- Name a lifetime when an output must clearly borrow from one input.
+- Use `'_` when the local relationship needs no name.
+- Return borrowed iterators when that is the natural API.
+- Keep lifetime parameters out of unrelated types and layers.
 
 ## Avoid
 
-- Do not use self-referential structs in ordinary code.
-- Do not add named lifetimes where elision communicates the relationship.
-- Do not make public APIs lifetime-heavy unless borrowing is the point of the abstraction.
+- Do not build self-referential structs in ordinary code.
+- Do not name lifetimes that elision already communicates.
+- Do not make public APIs lifetime-heavy unless borrowing is central.
+- Do not add lifetimes solely to avoid a cheap owned result.
 
 ## Public API Notes
 
-Published library APIs may use explicit lifetimes when the crate is fundamentally a parser, view, iterator, or zero-copy abstraction. For ordinary libraries and application code, keep lifetime complexity low and prefer owned outputs.
+Parsers, views, and zero-copy libraries may expose lifetimes deliberately. Ordinary APIs follow [ownership policy](ownership-borrowing-and-clone-policy.md).
 
 ## Example
 
 ```rust
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct Document {
-    body: String,
-}
-
-impl Document {
-    pub fn new(body: &str) -> Self {
-        Self {
-            body: body.to_owned(),
-        }
-    }
-
-    pub fn words(&self) -> impl Iterator<Item = &str> + '_ {
-        self.body.split_whitespace()
-    }
-
-    pub fn first_word(&self) -> Option<Token<'_>> {
-        first_token(&self.body)
-    }
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Token<'a> {
     text: &'a str,
 }
@@ -68,14 +47,9 @@ pub fn first_token(input: &str) -> Option<Token<'_>> {
         .next()
         .map(|text| Token { text })
 }
-
-pub fn owned_tokens(input: &str) -> Vec<String> {
-    input.split_whitespace().map(str::to_owned).collect()
-}
 ```
 
 ## Exceptions
 
-- Use explicit lifetimes for borrowed views, parsers, iterators, and APIs where zero-copy behavior is the main value.
-- Use lifetime-bearing structs for short-lived adapters that cannot outlive their source.
-- Accept more lifetime complexity in measured hot paths where allocation cost is known to matter.
+- Accept more lifetime complexity in measured hot paths where allocation matters.
+- Use borrowed adapter structs when their short relationship to a source is the abstraction.
