@@ -2,42 +2,35 @@
 
 ## Rule
 
-Use the checked-in `rustfmt.toml` as the formatting authority and run rustfmt with the pinned nightly toolchain.
+Use the checked-in `rustfmt.toml` with pinned `nightly-2026-04-14` as the formatting authority.
 
 ## Why
 
-Formatting should be mechanical and reproducible. A pinned rustfmt version prevents agents, editors, and CI from producing different diffs when the project uses unstable rustfmt options.
+A pinned formatter keeps editor, agent, local, and CI output reproducible when the project uses unstable rustfmt options.
 
 ## Do
 
-- Check in `rustfmt.toml` at the workspace root.
-- Use `nightly-2026-04-14` for formatting.
-- Run `cargo +nightly-2026-04-14 fmt --all` before committing Rust changes.
-- Run `cargo +nightly-2026-04-14 fmt --check --all` in CI.
-- Keep editor, agent, and CI commands aligned with the same pinned toolchain.
-- Let rustfmt decide layout instead of hand-formatting around it.
+- Keep `rustfmt.toml` at the workspace root.
+- Run `cargo +nightly-2026-04-14 fmt --all` before handing off Rust changes.
+- Run the same toolchain with `--check` in CI.
+- Let rustfmt decide layout.
+- Change formatter settings only in a focused formatting change.
 
 ## Avoid
 
-- Do not run unpinned `cargo fmt` when the project has this config.
-- Do not manually preserve formatting that rustfmt changes.
-- Do not mix stable rustfmt and pinned nightly rustfmt in the same repository.
-- Do not change formatting settings as part of unrelated feature work.
-- Do not use `#[rustfmt::skip]` except for generated code or unusual literals where formatting would damage readability.
+- Do not mix stable, unpinned nightly, and the project pin.
+- Do not hand-format around rustfmt output.
+- Do not use `#[rustfmt::skip]` except for generated code or literals whose structure would become less readable.
 
 ## Example
-
-Run the checked-in formatter configuration:
 
 ```sh
 cargo +nightly-2026-04-14 fmt --all
 cargo +nightly-2026-04-14 fmt --check --all
 ```
 
-Use the new project workflow for the initial `rustfmt.toml` contents.
-
 ## Exceptions
 
-- Existing projects may keep their current rustfmt pin until a focused formatting update.
-- Generated code may opt out of formatting when regeneration controls the file layout.
-- Public examples may use manual line breaks when rustfmt does not run on the snippet.
+- Existing projects may retain their current pin until a focused update.
+- Generated code may preserve generator-controlled layout.
+- Documentation snippets may use manual line breaks when rustfmt does not process them.

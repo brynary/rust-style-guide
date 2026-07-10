@@ -2,22 +2,11 @@
 
 Use this workflow when reviewing, refactoring, or changing existing Rust code in a project that already has structure and conventions.
 
-## Required Guidelines
+## Guideline Routing
 
-Load [guidelines.md](../guidelines.md), then load these guideline pages as needed:
+Always load [guidelines.md](../guidelines.md), [classification](../guidelines/library-vs-application-conventions.md), [public API evolution](../guidelines/public-api-evolution.md), [lints](../guidelines/rustc-and-clippy-lints.md), and [CI/testing](../guidelines/property-tests-snapshots-benchmarks-and-ci.md).
 
-- [Library vs application conventions](../guidelines/library-vs-application-conventions.md)
-- [Public API evolution](../guidelines/public-api-evolution.md)
-- [rustc and Clippy lints](../guidelines/rustc-and-clippy-lints.md)
-- [Property tests, snapshots, benchmarks, and CI](../guidelines/property-tests-snapshots-benchmarks-and-ci.md)
-- [Panics, unwrap, expect, and assertions](../guidelines/panics-unwrap-expect-and-assertions.md)
-- [Error propagation, context, and messages](../guidelines/error-propagation-context-and-messages.md)
-- [Ownership, borrowing, and clone policy](../guidelines/ownership-borrowing-and-clone-policy.md)
-- [Concurrency primitives](../guidelines/concurrency-primitives.md)
-- [Logging and observability](../guidelines/logging-and-observability.md)
-- [Unsafe code and macros](../guidelines/unsafe-code-and-macros.md)
-
-Load narrower pages for the code you touch, such as newtypes, traits, async task lifecycle, validation, collections, or documentation.
+Load panic, error, ownership, concurrency, observability, unsafe, newtype, trait, async, validation, collection, or documentation pages only when the changed surface needs them.
 
 ## Workflow
 

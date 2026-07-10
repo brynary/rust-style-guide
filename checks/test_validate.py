@@ -55,7 +55,7 @@ fn main() {}
 WORKFLOW = """
 # Workflow
 
-## Required Guidelines
+## Guideline Routing
 
 Load [guidelines.md](../guidelines.md).
 
@@ -139,6 +139,46 @@ class ValidateTests(unittest.TestCase):
 
         self.assertEqual(1, result.rust_block_count)
         self.assertTrue(any("empty rust block" in error for error in result.errors))
+
+    def test_rejects_old_workflow_routing_heading(self):
+        validate = load_validate()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            write(root / "SKILL.md", SKILL)
+            write(root / "guidelines.md", "[Topic](guidelines/topic.md)")
+            write(root / "guidelines" / "topic.md", GUIDELINE)
+            write(
+                root / "workflows" / "workflow.md",
+                WORKFLOW.replace("## Guideline Routing", "## Required Guidelines"),
+            )
+
+            result = validate.validate(root)
+
+        self.assertTrue(any("missing ## Guideline Routing" in error for error in result.errors))
+
+    def test_rejects_oversized_guideline_but_allows_long_workflow(self):
+        validate = load_validate()
+
+        oversized = GUIDELINE + "\n" + "\n".join(
+            f"Additional guideline line {index}." for index in range(101)
+        )
+        long_workflow = WORKFLOW + "\n" + "\n".join(
+            f"Additional workflow line {index}." for index in range(150)
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            write(root / "SKILL.md", SKILL)
+            write(root / "guidelines.md", "[Topic](guidelines/topic.md)")
+            write(root / "guidelines" / "topic.md", oversized)
+            write(root / "workflows" / "workflow.md", long_workflow)
+
+            result = validate.validate(root)
+
+        size_errors = [error for error in result.errors if "line limit" in error]
+        self.assertEqual(1, len(size_errors))
+        self.assertIn("guidelines/topic.md", size_errors[0])
 
 
 if __name__ == "__main__":

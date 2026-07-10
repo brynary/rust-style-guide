@@ -1,6 +1,6 @@
 # Guideline Page Template
 
-Use this format for Rust style guide guideline pages.
+Guideline pages must stay at or below 100 lines and use this structure:
 
 ```markdown
 # Guideline Name
@@ -11,34 +11,25 @@ One sentence the agent can follow by default.
 
 ## Why
 
-Short rationale.
+One short practical paragraph.
 
 ## Do
 
-- Preferred patterns.
-- Naming or API conventions.
+- Four to eight preferred patterns or conventions.
 
 ## Avoid
 
-- Common anti-patterns.
-- Cases where agents usually overreach.
+- Four to eight common mistakes not already stated in `Do`.
 
 ## Example
 
-Small preferred example.
+One focused example, normally no more than 40 lines.
 
 ## Exceptions
 
-Narrow cases where the default can be broken.
+- Narrow cases where the default may be broken.
 ```
 
-Optional sections:
+Optional sections are `Activation`, `Library vs Application`, `Async Notes`, `Public API Notes`, `Safety Notes`, and `Decision Points`.
 
-- `Activation`
-- `Library vs Application`
-- `Async Notes`
-- `Public API Notes`
-- `Safety Notes`
-- `Decision Points`
-
-Use `Activation` for conditional or advanced guideline pages such as async, typestate, unsafe code, macros, and specialized tooling. It should say when to load the page and when not to.
+Use `Activation` for conditional or advanced pages. Sibling rules belong in one-line links to their owner pages, not repeated prose or examples.

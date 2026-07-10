@@ -2,26 +2,27 @@
 
 ## Rule
 
-Use idiomatic Rust names, explicit module-level imports grouped by rustfmt, selective Rust-style accessors, and no broad prelude by default.
+Use idiomatic Rust casing, explicit module-level imports grouped by rustfmt, and no broad crate prelude by default.
 
 ## Why
 
-Consistent names and imports make code easier for agents to scan and modify. Rust-style accessors and focused imports keep APIs explicit without falling back to Java-style getters or hidden prelude-heavy dependencies.
+Predictable names and imports make code easy to scan without hiding dependencies behind unusual casing or broad glob imports.
 
 ## Do
 
 - Use Rust-style acronym casing: `HttpClient`, `UrlParser`, `JsonBody`, `ApiToken`.
 - Use `SCREAMING_SNAKE_CASE` for constants and statics.
-- Use explicit module-level imports.
-- Let rustfmt group imports with `group_imports = "StdExternalCrate"` and `imports_granularity = "Module"`.
-- Prefer `as _` imports for extension traits used only for methods.
-- Name accessors and conversions per [conversions, getters, and method naming](conversions-getters-and-method-naming.md): `id()` not `get_id()`, predicates like `is_active()`.
+- Keep imports at module scope and let rustfmt group them.
+- Use `as _` for extension traits imported only to enable methods.
+- Follow [conversions and getters](conversions-getters-and-method-naming.md) for accessor and conversion names.
+- Add a prelude only when a broad ecosystem crate makes users import many commonly paired traits and types.
 
 ## Avoid
 
-- Do not write all-caps acronyms inside type names like `HTTPClient` or `URLParser`.
-- Do not use broad glob imports in production modules.
-- Do not rely on a broad crate prelude for ordinary application or library code.
+- Do not use names such as `HTTPClient` or `URLParser`.
+- Do not use broad production glob imports.
+- Do not add a prelude to a small crate or ordinary application.
+- Do not preserve external naming conventions inside Rust identifiers when a boundary conversion is clearer.
 
 ## Example
 
@@ -30,43 +31,14 @@ use std::path::Path;
 
 use anyhow::{Context as _, Result};
 
-use crate::{Config, EmailAddress, RunId, RunStatus, Timestamp, UserId};
+use crate::{Config, RunId};
 
-pub struct User {
-    id:     UserId,
-    email:  EmailAddress,
-    active: bool,
-}
-
-impl User {
-    pub fn id(&self) -> UserId {
-        self.id
-    }
-
-    pub fn email(&self) -> &EmailAddress {
-        &self.email
-    }
-
-    pub fn is_active(&self) -> bool {
-        self.active
-    }
-}
-
-#[derive(Clone, Debug)]
-pub struct RunSummary {
-    pub id:          RunId,
-    pub status:      RunStatus,
-    pub started_at:  Timestamp,
-    pub finished_at: Option<Timestamp>,
-}
-
-pub fn load_config(path: &Path) -> Result<Config> {
-    Config::load(path).context("loading config")
+pub fn load_config(path: &Path, run_id: RunId) -> Result<Config> {
+    Config::load(path).with_context(|| format!("loading config for run {run_id}"))
 }
 ```
 
 ## Exceptions
 
-- Use wildcard imports in tests, test support, or third-party prelude APIs when they improve test readability.
-- Add a crate `prelude` only for broad ecosystem crates where users commonly need many traits and types together.
-- Preserve conventional uppercase names required by external protocols, generated code, or wire formats.
+- Use wildcard imports in tests, test support, or intentional third-party prelude APIs.
+- Preserve uppercase spellings required by generated code, protocols, or wire formats.

@@ -6,6 +6,7 @@ Checks:
 - guidelines.md lists every guideline page
 - the SKILL.md router lists every workflow page
 - guideline and workflow pages contain required sections
+- guideline pages do not exceed the size budget
 - Rust code fences are closed and non-empty
 """
 
@@ -25,10 +26,12 @@ GUIDELINE_SECTIONS = (
 )
 
 WORKFLOW_SECTIONS = (
-    "## Required Guidelines",
+    "## Guideline Routing",
     "## Workflow",
     "## Avoid",
 )
+
+MAX_GUIDELINE_LINES = 100
 
 ROUTER_SECTIONS = {
     "SKILL.md": ("## Supporting Files", "## Routing Examples", "## Core Behavior"),
@@ -146,6 +149,11 @@ def validate_guidelines(root, result):
         rel = relative(root, path)
         text = read(path)
         validate_required_sections(root, path, text, GUIDELINE_SECTIONS, result)
+        line_count = len(text.splitlines())
+        if line_count > MAX_GUIDELINE_LINES:
+            result.errors.append(
+                f"{rel}: {line_count} lines exceeds {MAX_GUIDELINE_LINES}-line limit"
+            )
         if f"]({rel})" not in index:
             result.errors.append(f"guidelines.md does not list {rel}")
 

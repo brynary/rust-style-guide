@@ -23,14 +23,14 @@ Use this skill to apply the project's Rust style conventions while writing, revi
 | Verify a reusable library release | [workflows/reusable-library-release.md](workflows/reusable-library-release.md), [guidelines.md](guidelines.md) |
 | Investigate performance | [workflows/performance-investigation.md](workflows/performance-investigation.md), [guidelines.md](guidelines.md) |
 | Review or refactor code | [workflows/code-review-refactor.md](workflows/code-review-refactor.md), [guidelines.md](guidelines.md) |
-| Define a public library error type | [guidelines.md](guidelines.md), library/application errors, error propagation, public API evolution |
-| Handle top-level CLI/application errors | [guidelines.md](guidelines.md), library/application errors, error propagation, panics |
-| Choose enum vs trait vs trait object | [guidelines.md](guidelines.md), enums vs traits, trait design, public API evolution |
-| Add a domain ID or validated value | [guidelines.md](guidelines.md), newtypes, constructors, validation |
-| Write async service code | [guidelines.md](guidelines.md), async runtime, task lifecycle, shutdown, logging |
-| Add instrumentation | [guidelines.md](guidelines.md), logging and observability, error messages |
-| Configure formatting, lints, or tests | [guidelines.md](guidelines.md), rustfmt, Clippy, Cargo, CI |
-| Review unsafe code or macros | [guidelines.md](guidelines.md), unsafe and macros, public API evolution |
+| Define a public library error type | [library/application errors](guidelines/library-errors-vs-application-errors.md), [error taxonomy](guidelines/error-taxonomy-and-layer-boundaries.md), [public API evolution](guidelines/public-api-evolution.md) |
+| Handle top-level application errors | [library/application errors](guidelines/library-errors-vs-application-errors.md), [error propagation](guidelines/error-propagation-context-and-messages.md), [panics](guidelines/panics-unwrap-expect-and-assertions.md) |
+| Choose enum, generic, or trait object | [enum/trait selection](guidelines/enums-vs-traits-vs-generics-vs-trait-objects.md), [trait design](guidelines/trait-design.md) |
+| Add a domain ID or validated value | [newtypes](guidelines/newtype-pattern-and-semantic-wrappers.md), [constructors](guidelines/constructors-and-builders.md), [validation](guidelines/validation-and-invariants.md) |
+| Write async service code | [async runtime](guidelines/async-runtime-and-when-to-use-async.md), [task lifecycle](guidelines/async-api-design-and-task-lifecycle.md), [shutdown](guidelines/cancellation-shutdown-and-blocking-work.md), [logging](guidelines/logging-and-observability.md) |
+| Add instrumentation | [logging and observability](guidelines/logging-and-observability.md) |
+| Configure formatting, lints, or tests | [rustfmt](guidelines/rustfmt-and-formatting.md), [Clippy](guidelines/rustc-and-clippy-lints.md), [CI](guidelines/property-tests-snapshots-benchmarks-and-ci.md) |
+| Review unsafe code or macros | [unsafe code and macros](guidelines/unsafe-code-and-macros.md), [public API evolution](guidelines/public-api-evolution.md) |
 
 ## Core Behavior
 
