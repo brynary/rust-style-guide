@@ -10,7 +10,7 @@ The smallest primitive matching data ownership is easier to reason about and les
 
 ## Activation
 
-Load this page for channels, locks, atomics, worker pools, shared state, or runtime coordination.
+Apply this page for channels, locks, atomics, worker pools, shared state, or runtime coordination.
 
 ## Do
 

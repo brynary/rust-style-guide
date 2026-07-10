@@ -10,7 +10,7 @@ Typestate prevents invalid ordering but exposes state in type signatures and mak
 
 ## Activation
 
-Load this page for ordered workflows such as connected-to-authenticated or configured-to-started. Skip ordinary optional configuration.
+Apply this page to ordered workflows such as connected-to-authenticated or configured-to-started. Skip ordinary optional configuration.
 
 ## Do
 

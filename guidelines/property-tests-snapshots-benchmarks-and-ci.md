@@ -6,7 +6,7 @@ Use Nextest as the default workspace runner and add snapshots, property tests, o
 
 ## Activation
 
-Load this page when configuring test commands, CI, snapshots, property tests, benchmarks, or release verification.
+Apply this page when configuring test commands, CI, snapshots, property tests, benchmarks, or release verification.
 
 ## Why
 

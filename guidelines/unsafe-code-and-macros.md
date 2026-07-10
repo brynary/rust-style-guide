@@ -6,7 +6,7 @@ Deny project-written unsafe by default and introduce unsafe or macros only when 
 
 ## Activation
 
-Load this page for unsafe, FFI, raw pointers, macros, proc macros, or generated implementations.
+Apply this page for unsafe, FFI, raw pointers, macros, proc macros, or generated implementations.
 
 ## Why
 

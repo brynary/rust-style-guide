@@ -10,7 +10,7 @@ Async work may be dropped at any `.await`; explicit teardown and isolation keep 
 
 ## Activation
 
-Load this page for long-lived loops, graceful shutdown, timeouts, cancellation safety, blocking I/O, CPU-heavy work, or teardown.
+Apply this page to long-lived loops, graceful shutdown, timeouts, cancellation safety, blocking I/O, CPU-heavy work, or teardown.
 
 ## Do
 

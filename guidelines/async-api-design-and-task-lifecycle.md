@@ -10,7 +10,7 @@ Unowned tasks detach, hide failures, and make teardown and tests unreliable.
 
 ## Activation
 
-Load this page for async APIs, async traits, `Send + 'static` bounds, spawning, task owners, or join handles.
+Apply this page for async APIs, async traits, `Send + 'static` bounds, spawning, task owners, or join handles.
 
 ## Do
 

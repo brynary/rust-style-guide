@@ -10,7 +10,7 @@ Async affects signatures, tests, dependencies, runtime ownership, and shutdown a
 
 ## Activation
 
-Load this page when setting project posture, adding the first async dependency, or reviewing runtime boundaries.
+Apply this page when setting project posture, adding the first async dependency, or reviewing runtime boundaries.
 
 ## Do
 
