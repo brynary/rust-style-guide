@@ -2,7 +2,7 @@
 
 This repository contains a Rust style guide that can be packaged as a skill for AI coding agents. The goal is to give agents concrete, opinionated defaults for writing idiomatic Rust in the project owner's preferred style.
 
-The current packaged skill shape is `SKILL.md`, `agents/openai.yaml`, focused policy pages under `guidelines/`, and procedure pages under `workflows/`. Planning files remain in the repo as source material, but ordinary skill use should load only the router and relevant guidelines or workflows.
+The packaged skill consists of `SKILL.md`, `agents/openai.yaml`, focused policy pages under `guidelines/`, and procedures under `workflows/`. Authoring files live under `authoring/`; ordinary skill use loads only the router and relevant guidelines or workflows.
 
 ## Start Here
 
@@ -11,10 +11,7 @@ The current packaged skill shape is `SKILL.md`, `agents/openai.yaml`, focused po
 - [guidelines.md](guidelines.md): guideline index for the packaged skill.
 - [guidelines/](guidelines): focused Rust style policy pages.
 - [workflows/](workflows): procedural workflows for larger tasks.
-- [OUTLINE.md](OUTLINE.md): the guideline map used to draft the guide.
-- [DECISIONS.md](DECISIONS.md): resolved style decision register.
-- [DRAFTING.md](DRAFTING.md): drafting order, page rules, and scope rules.
-- [TEMPLATE.md](TEMPLATE.md): the required format for each guideline page.
+- [authoring/DRAFTING.md](authoring/DRAFTING.md): maintenance entrypoint for decisions, ownership, and page shape.
 - [AGENTS.md](AGENTS.md): repository instructions for AI coding agents.
 
 ## Research
@@ -31,14 +28,9 @@ The guide should be Rust-idiomatic with an OO-leaning default:
 - Prefer explicit, compiler-backed types over primitive-heavy APIs.
 - Keep public library guidance stricter than internal application guidance.
 
-## Workflow
+## Maintenance
 
-1. Update [DECISIONS.md](DECISIONS.md) when policy changes.
-2. Update the relevant page under [guidelines/](guidelines) or [workflows/](workflows).
-3. Keep [guidelines.md](guidelines.md) linked to every packaged guideline page.
-4. Keep [SKILL.md](SKILL.md) small and route through progressive disclosure.
-5. Run `bash checks/check.sh` before committing skill changes.
-6. Use [DRAFTING.md](DRAFTING.md) and [TEMPLATE.md](TEMPLATE.md) only when adding or reshaping pages.
+Start with [authoring/DRAFTING.md](authoring/DRAFTING.md). It routes to the decision register, ownership map, and page template. Run `bash checks/check.sh` before committing skill changes.
 
 ## mdBook
 
@@ -62,4 +54,4 @@ The skill uses progressive disclosure:
 - `guidelines.md` indexes the available guideline pages.
 - Focused policy pages live under `guidelines/`.
 - Procedural pages live under `workflows/`.
-- Planning files like `README.md`, `OUTLINE.md`, `DRAFTING.md`, `DECISIONS.md`, and `.ai/research/` stay outside the packaged skill unless explicitly needed.
+- Repository-only authoring and research material lives under `authoring/` and `.ai/research/`; ordinary skill routing does not link it.
