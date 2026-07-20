@@ -14,10 +14,6 @@ The packaged skill consists of `SKILL.md`, `agents/openai.yaml`, focused policy 
 - [authoring/DRAFTING.md](authoring/DRAFTING.md): maintenance entrypoint for decisions, ownership, and page shape.
 - [AGENTS.md](AGENTS.md): repository instructions for AI coding agents.
 
-## Research
-
-The source research reports live in [.ai/research/](.ai/research). They were used to synthesize the outline and decision register. Treat them as background material, not as final policy.
-
 ## Intended Style
 
 The guide should be Rust-idiomatic with an OO-leaning default:
@@ -54,4 +50,4 @@ The skill uses progressive disclosure:
 - `guidelines.md` indexes the available guideline pages.
 - Focused policy pages live under `guidelines/`.
 - Procedural pages live under `workflows/`.
-- Repository-only authoring and research material lives under `authoring/` and `.ai/research/`; ordinary skill routing does not link it.
+- Repository-only authoring material lives under `authoring/`; ordinary skill routing does not link it.

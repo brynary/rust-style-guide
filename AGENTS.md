@@ -14,7 +14,6 @@ Keep the work simple, explicit, and useful for agents. Do not turn the guide int
 - [guidelines/](guidelines): focused Rust style policy pages.
 - [workflows/](workflows): procedural workflows for larger tasks.
 - [checks/](checks): validation harness for the packaged skill.
-- [.ai/research/](.ai/research): source research reports used to create the outline.
 
 ## Working Rules
 
@@ -23,7 +22,6 @@ Keep the work simple, explicit, and useful for agents. Do not turn the guide int
 - Keep [SKILL.md](SKILL.md) small. Put detailed policy in `guidelines/` and procedures in `workflows/`.
 - Link each workflow exactly once from [SKILL.md](SKILL.md) and each guideline exactly once from [guidelines.md](guidelines.md); use direct guideline links in `SKILL.md` only for policy fast paths.
 - Run `bash checks/check.sh` before committing skill changes.
-- Do not edit files in [.ai/research/](.ai/research) unless explicitly asked.
 
 ## Style Guide Bias
 

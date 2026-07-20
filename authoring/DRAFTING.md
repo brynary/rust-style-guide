@@ -41,4 +41,3 @@ Use these instructions when changing the completed style guide.
 - Give agents conventions, not a Rust tutorial or ecosystem survey.
 - Add a page only when likely output needs a distinct owner.
 - Keep planning notes and research outside the packaged skill.
-- Do not edit `.ai/research/` as part of policy maintenance.
