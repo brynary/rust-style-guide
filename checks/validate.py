@@ -19,6 +19,7 @@ import sys
 GUIDELINE_SECTIONS = ("## Rule",)
 
 CONDITIONAL_GUIDELINES = {
+    "application-workspace-architecture.md",
     "async-api-design-and-task-lifecycle.md",
     "async-runtime-and-when-to-use-async.md",
     "cancellation-shutdown-and-blocking-work.md",

@@ -13,6 +13,7 @@ Use page descriptions to select pages before loading them. After loading a condi
 - [rustfmt and formatting](guidelines/rustfmt-and-formatting.md) - load when configuring rustfmt or handling formatting exceptions.
 - [rustc and Clippy lints](guidelines/rustc-and-clippy-lints.md) - load when configuring lints, fixing Clippy, or justifying lint exceptions.
 - [Cargo, workspaces, features, and dependencies](guidelines/cargo-workspaces-features-and-dependencies.md) - load for workspace layout, features, dependency choices, and MSRV-aware dependency changes.
+- [Application workspace architecture](guidelines/application-workspace-architecture.md) - load when deciding application crate boundaries, dependency direction, component and adapter roles, or composition roots.
 - [Modules, visibility, and re-exports](guidelines/modules-visibility-and-re-exports.md) - load when changing `mod`, `pub`, facades, re-exports, or canonical public paths.
 - [Naming, imports, and prelude policy](guidelines/naming-imports-and-prelude-policy.md) - load for item names, acronym casing, imports, globs, and preludes.
 - [Documentation and rustdoc examples](guidelines/documentation-and-rustdoc-examples.md) - load when writing rustdoc, public docs, examples, or `Errors`/`Panics`/`Safety` sections.

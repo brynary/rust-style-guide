@@ -18,6 +18,7 @@
 - [rustfmt and Formatting](guidelines/rustfmt-and-formatting.md)
 - [rustc and Clippy Lints](guidelines/rustc-and-clippy-lints.md)
 - [Cargo, Workspaces, Features, and Dependencies](guidelines/cargo-workspaces-features-and-dependencies.md)
+- [Application Workspace Architecture](guidelines/application-workspace-architecture.md)
 - [Modules, Visibility, and Re-exports](guidelines/modules-visibility-and-re-exports.md)
 - [Naming, Imports, and Prelude Policy](guidelines/naming-imports-and-prelude-policy.md)
 - [Documentation and Rustdoc Examples](guidelines/documentation-and-rustdoc-examples.md)
